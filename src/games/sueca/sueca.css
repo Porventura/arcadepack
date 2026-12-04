@@ -1,0 +1,675 @@
+.sueca-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 42%, #1d6f4b 0%, #114732 58%, #09291d 100%);
+  color: #f7f4ff;
+  font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ---------- Top Score & Action Bar ---------- */
+.sueca-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(12, 22, 20, 0.78);
+  border-bottom: 1.5px solid rgba(255, 224, 102, 0.22);
+  z-index: 5;
+}
+
+.sueca-scores {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sueca-team-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+}
+
+.sueca-team-pill.us {
+  border-color: rgba(76, 230, 160, 0.55);
+}
+
+.sueca-team-pill.them {
+  border-color: rgba(255, 93, 122, 0.5);
+}
+
+.sueca-team-label {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.sueca-team-pill.us .sueca-team-label {
+  color: #6ef5b8;
+}
+
+.sueca-team-pill.them .sueca-team-label {
+  color: #ff8fa3;
+}
+
+.sueca-pips {
+  display: flex;
+  gap: 4px;
+}
+
+.sueca-pip {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid #2b1d3a;
+}
+
+.sueca-pip.filled {
+  background: #ffd84a;
+  box-shadow: 0 0 8px rgba(255, 216, 74, 0.7);
+}
+
+.sueca-hand-pts {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.92rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sueca-trump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: rgba(255, 216, 74, 0.14);
+  border: 1.5px solid rgba(255, 216, 74, 0.55);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.88rem;
+  color: #ffe066;
+}
+
+.sueca-trump-suit {
+  font-size: 1.15rem;
+  line-height: 1;
+  background: #fffdf6;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1.5px solid #2b1d3a;
+}
+
+.sueca-trump-suit.red {
+  color: #d92638;
+}
+
+.sueca-trump-suit.black {
+  color: #1c162b;
+}
+
+.sueca-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sueca-tool-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f7f4ff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.sueca-tool-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 216, 74, 0.6);
+}
+
+.sueca-tool-btn.active {
+  background: #ffd84a;
+  color: #241736;
+  border-color: #ffd84a;
+}
+
+.sueca-tool-btn.active:hover:not(:disabled) {
+  background: #ffe57a;
+  color: #241736;
+  border-color: #ffe57a;
+}
+
+.sueca-tool-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Table Grid ---------- */
+.sueca-table {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 1fr 150px;
+  grid-template-rows: 86px 1fr 164px;
+  padding: 8px 14px 10px;
+  gap: 6px;
+}
+
+/* Felt decorative ring */
+.sueca-table::before {
+  content: '';
+  position: absolute;
+  inset: 22px 44px 36px;
+  border-radius: 120px;
+  border: 2px solid rgba(255, 230, 140, 0.15);
+  pointer-events: none;
+}
+
+/* Seat badges */
+.sueca-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.sueca-seat-north {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.sueca-seat-west {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.sueca-seat-east {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.sueca-seat-south {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.seat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(12, 22, 20, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #e6f5ed;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.seat-tag.active-turn {
+  border-color: #ffd84a;
+  color: #ffe066;
+  box-shadow: 0 0 16px rgba(255, 216, 74, 0.45);
+  transform: scale(1.04);
+}
+
+.seat-count {
+  font-size: 0.74rem;
+  color: #9fd8c0;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* Mini card backs for AI hands */
+.ai-fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-fan.vertical {
+  flex-direction: column;
+}
+
+.card-back-mini {
+  width: 24px;
+  height: 34px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #2d3e8f 0%, #1c2459 100%);
+  border: 2px solid #fffdf6;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  margin-left: -12px;
+}
+
+.card-back-mini:first-child {
+  margin-left: 0;
+}
+
+.ai-fan.vertical .card-back-mini {
+  width: 34px;
+  height: 22px;
+  margin-left: 0;
+  margin-top: -12px;
+}
+
+.ai-fan.vertical .card-back-mini:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Center Trick Arena ---------- */
+.sueca-center {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trick-arena {
+  position: relative;
+  width: 290px;
+  height: 210px;
+}
+
+.trick-slot {
+  position: absolute;
+  transition: transform 0.22s ease;
+}
+
+.trick-slot.seat-2 {
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.trick-slot.seat-0 {
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.trick-slot.seat-3 {
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-5deg);
+}
+
+.trick-slot.seat-1 {
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%) rotate(5deg);
+}
+
+.trick-slot.winning .playing-card {
+  box-shadow: 0 0 0 3px #ffd84a, 0 10px 24px rgba(0, 0, 0, 0.5);
+  transform: scale(1.06);
+}
+
+.table-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(14, 18, 34, 0.88);
+  border: 2px solid #ffd84a;
+  color: #ffe066;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 6;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* ---------- Playing Cards ---------- */
+.playing-card {
+  width: 78px;
+  height: 112px;
+  border-radius: 10px;
+  background: #fffdf6;
+  border: 2.5px solid #2b1d3a;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.36);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', sans-serif;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.playing-card.small {
+  width: 70px;
+  height: 100px;
+}
+
+.playing-card.red {
+  color: #d92638;
+}
+
+.playing-card.black {
+  color: #1c162b;
+}
+
+.playing-card.is-trump {
+  background: linear-gradient(180deg, #fffdf4 0%, #fff4c9 100%);
+  border-color: #c88d0c;
+}
+
+.card-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.card-corner.tl {
+  top: 5px;
+  left: 6px;
+}
+
+.card-corner.br {
+  bottom: 5px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+
+.card-rank {
+  font-size: 1.05rem;
+}
+
+.card-mini-suit {
+  font-size: 0.85rem;
+  margin-top: -1px;
+}
+
+.card-center-suit {
+  font-size: 2.15rem;
+  line-height: 1;
+}
+
+.card-pts-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #2b1d3a;
+  color: #ffd84a;
+}
+
+.card-trump-star {
+  position: absolute;
+  bottom: 5px;
+  left: 6px;
+  font-size: 0.7rem;
+  color: #d4920a;
+}
+
+.card-hint-tag {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4ce6a0;
+  color: #152b22;
+  border: 1.5px solid #2b1d3a;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------- Player Hand ---------- */
+.player-hand {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 14px 8px 4px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.hand-card-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin-left: 6px;
+  cursor: default;
+  position: relative;
+  transition: transform 0.14s ease, z-index 0.05s;
+}
+
+.hand-card-btn:first-child {
+  margin-left: 0;
+}
+
+@media (max-width: 900px) {
+  .hand-card-btn {
+    margin-left: -14px;
+  }
+}
+
+.hand-card-btn.playable {
+  cursor: pointer;
+}
+
+.hand-card-btn.playable:hover,
+.hand-card-btn.playable:focus-visible {
+  transform: translateY(-18px) scale(1.05);
+  z-index: 15;
+  outline: none;
+}
+
+.hand-card-btn.playable:hover .playing-card,
+.hand-card-btn.playable:focus-visible .playing-card {
+  box-shadow: 0 0 0 3px #ffd84a, 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+.hand-card-btn.dimmed .playing-card {
+  opacity: 0.48;
+  filter: saturate(0.5);
+}
+
+.hand-card-btn.hinted .playing-card {
+  box-shadow: 0 0 0 3px #4ce6a0, 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Modals & Title Screen ---------- */
+.sueca-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 16, 18, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+
+.sueca-modal {
+  width: min(520px, 100%);
+  max-height: 92%;
+  overflow-y: auto;
+  background: #1b1634;
+  border: 3px solid #ffd84a;
+  border-radius: 22px;
+  padding: 22px 24px;
+  text-align: center;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+}
+
+.sueca-modal h2 {
+  margin: 0 0 6px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2rem;
+  color: #ffe066;
+}
+
+.sueca-modal .modal-sub {
+  margin: 0 0 16px;
+  color: #b8f2d4;
+  font-size: 0.95rem;
+}
+
+.sueca-rules-grid {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #e4e0f7;
+}
+
+.sueca-rules-grid strong {
+  color: #ffd84a;
+}
+
+.sueca-summary-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 16px;
+}
+
+.summary-box {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+.summary-box.us {
+  border-color: rgba(76, 230, 160, 0.6);
+}
+
+.summary-box.them {
+  border-color: rgba(255, 93, 122, 0.55);
+}
+
+.summary-box .big-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2rem;
+  color: #fff;
+}
+
+.sueca-cta {
+  border: 2.5px solid #2b1d3a;
+  background: #ffd84a;
+  color: #1f1433;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 10px 26px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #2b1d3a;
+  transition: transform 0.1s;
+}
+
+.sueca-cta:hover {
+  transform: translateY(-1px);
+}
+
+.sueca-cta:active {
+  transform: translateY(2px);
+}
+
+.last-trick-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 18px;
+}
+
+.last-trick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #d5cef0;
+}
+
+.last-trick-item.winner {
+  color: #ffd84a;
+  font-weight: 700;
+}
+
+.badge-special {
+  display: inline-block;
+  margin: 4px 0 8px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff5d7a, #ffd84a);
+  color: #1f1433;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 720px) {
+  .sueca-table {
+    grid-template-columns: 78px 1fr 78px;
+    grid-template-rows: 72px 1fr 138px;
+    padding: 4px 6px 8px;
+  }
+  .playing-card {
+    width: 60px;
+    height: 88px;
+  }
+  .playing-card.small {
+    width: 56px;
+    height: 82px;
+  }
+  .card-center-suit {
+    font-size: 1.55rem;
+  }
+  .hand-card-btn {
+    margin-left: -18px;
+  }
+  .trick-arena {
+    width: 210px;
+    height: 170px;
+  }
+}
