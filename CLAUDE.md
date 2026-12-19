@@ -1,6 +1,6 @@
 # arcadepack
 
-Coleção de mini-jogos web (HTML5 + JavaScript).
+Coleção de mini-jogos web (TypeScript + Vite).
 
 ## Regras de trabalho
 
