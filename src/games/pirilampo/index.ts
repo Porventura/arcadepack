@@ -1,3 +1,4 @@
+import { isReservedKey } from '../../shared/keyboard';
 import type { GameContext } from '../../shared/types';
 import { createPirilampoAudio } from './audio';
 import { drawBackground, drawForeground } from './background';
@@ -593,6 +594,7 @@ export function mount(container: HTMLElement, gameCtx: GameContext): () => void 
 
   /* ---------- Event Listeners ---------- */
   const onKeyDown = (e: KeyboardEvent) => {
+    if (isReservedKey(e)) return;
     sharedAudio.init();
     if (GAME_KEYS.has(e.code)) e.preventDefault();
     if (e.repeat) return;

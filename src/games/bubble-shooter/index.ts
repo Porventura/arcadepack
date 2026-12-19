@@ -1,3 +1,4 @@
+import { isReservedKey } from '../../shared/keyboard';
 import type { GameContext } from '../../shared/types';
 import { createBubbleAudio } from './audio';
 import {
@@ -449,24 +450,22 @@ export function mount(container: HTMLElement, gameCtx: GameContext): () => void 
 
     // Sub-step 3x per frame for razor-sharp hex collision without tunneling
     const subSteps = 3;
-    const svx = fb.vx / subSteps;
-    const svy = fb.vy / subSteps;
     const ceilingY = BOARD_Y + G.ceilingOffset + R;
     const hitDist = D - 4;
 
     for (let s = 0; s < subSteps; s++) {
-      fb.x += svx;
-      fb.y += svy;
+      fb.x += fb.vx / subSteps;
+      fb.y += fb.vy / subSteps;
 
-      // Wall bounce
-      if (fb.x <= BOARD_X + R) {
-        fb.x = BOARD_X + R;
+      // Wall bounce: mirror the overshoot, exactly like computeAimPreview
+      if (fb.x < BOARD_X + R) {
+        fb.x = 2 * (BOARD_X + R) - fb.x;
         fb.vx = Math.abs(fb.vx);
         fb.bounces++;
         audio.sfx.bounce();
         spawnPopFX(fb.x - R * 0.5, fb.y, '#ffffff', false);
-      } else if (fb.x >= BOARD_R - R) {
-        fb.x = BOARD_R - R;
+      } else if (fb.x > BOARD_R - R) {
+        fb.x = 2 * (BOARD_R - R) - fb.x;
         fb.vx = -Math.abs(fb.vx);
         fb.bounces++;
         audio.sfx.bounce();
@@ -641,6 +640,7 @@ export function mount(container: HTMLElement, gameCtx: GameContext): () => void 
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (isReservedKey(e)) return;
     sharedAudio.init();
     if (GAME_KEYS.has(e.code)) e.preventDefault();
     if (e.repeat) return;
