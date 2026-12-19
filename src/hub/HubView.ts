@@ -193,6 +193,19 @@ export function mountHub(
     });
   };
 
+  // Update audio controls in place: a full render would destroy a slider mid-drag
+  const syncAudio = () => {
+    const { i18n, audio } = ctx;
+    const muted = audio.isMuted();
+    const icon = root.querySelector<HTMLElement>('#hub-audio-toggle span');
+    if (icon) icon.textContent = muted ? '🔇' : '🔊';
+    const muteBtn = root.querySelector<HTMLButtonElement>('#hub-mute-btn');
+    if (muteBtn) {
+      muteBtn.classList.toggle('on', muted);
+      muteBtn.textContent = muted ? i18n.pick('Sem som', 'Muted') : i18n.pick('Ligado', 'On');
+    }
+  };
+
   const onDocClick = (e: MouseEvent) => {
     if (!audioPanelOpen) return;
     const target = e.target as HTMLElement | null;
@@ -204,7 +217,7 @@ export function mountHub(
 
   document.addEventListener('click', onDocClick);
   const unsubLang = ctx.i18n.subscribe(render);
-  const unsubAudio = ctx.audio.subscribe(render);
+  const unsubAudio = ctx.audio.subscribe(syncAudio);
 
   render();
 
